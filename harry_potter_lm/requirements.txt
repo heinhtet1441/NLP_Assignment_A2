@@ -1,0 +1,21 @@
+# Harry Potter Language Model - Required Python Packages
+# Install all packages with: pip install -r requirements.txt
+
+# Deep Learning Framework
+torch>=2.0.0
+torchtext>=0.15.0
+
+# Web Framework
+flask>=3.0.0
+
+# Utilities
+tqdm>=4.65.0
+numpy>=1.24.0
+
+# Development Tools (Optional)
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# Additional Dependencies
+werkzeug>=3.0.0
+jinja2>=3.1.0

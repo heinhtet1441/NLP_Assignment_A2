@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter Text Generator</title>
+    <style>
+        /* ============================================
+           GLOBAL STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ============================================
+           CONTAINER & LAYOUT
+           ============================================ */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #b8b8b8;
+            font-style: italic;
+        }
+
+        .description {
+            margin-top: 20px;
+            font-size: 1em;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FORM SECTION
+           ============================================ */
+        .form-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1em;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .label-description {
+            font-size: 0.9em;
+            color: #999;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="range"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        input[type="range"] {
+            padding: 0;
+            height: 8px;
+            cursor: pointer;
+        }
+
+        .range-value {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-left: 15px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* ============================================
+           BUTTON
+           ============================================ */
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4af37 0%, #c49a2a 100%);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .generate-btn:hover {
+            background: linear-gradient(135deg, #e6c350 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ============================================
+           RESULTS SECTION
+           ============================================ */
+        .results-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .results-section h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .generated-text {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #e8e8e8;
+            min-height: 150px;
+            font-family: 'Georgia', serif;
+        }
+
+        .empty-state {
+            color: #888;
+            font-style: italic;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        /* ============================================
+           INFO BOXES
+           ============================================ */
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info-box strong {
+            color: #d4af37;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .generate-btn {
+                font-size: 1em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ============================================
+             HEADER SECTION
+             ============================================ -->
+        <div class="header">
+            <h1>⚡ Harry Potter Text Generator ⚡</h1>
+            <div class="subtitle">Powered by LSTM Language Model</div>
+            <div class="description">
+                Enter a prompt related to Harry Potter, and let our AI model continue the story!
+                This model was trained on Harry Potter text and can generate magical narratives.
+            </div>
+        </div>
+
+        <!-- ============================================
+             FORM SECTION
+             ============================================ -->
+        <form method="POST" action="/">
+            <div class="form-section">
+                <!-- Prompt Input -->
+                <div class="form-group">
+                    <label for="prompt">
+                        Enter Your Prompt
+                        <span class="label-description">(e.g., "Harry Potter", "Hogwarts", "The wizard")</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="prompt" 
+                        name="prompt" 
+                        value="{{ prompt }}"
+                        placeholder="Type your starting text here..."
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <!-- Max Tokens Input -->
+                <div class="form-group">
+                    <label for="max_new_tokens">
+                        Maximum New Words
+                        <span class="label-description">(How many words to generate)</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="max_new_tokens" 
+                        name="max_new_tokens" 
+                        value="{{ max_new_tokens }}"
+                        min="10"
+                        max="200"
+                        step="10"
+                    >
+                </div>
+
+                <!-- Temperature Slider -->
+                <div class="form-group">
+                    <label for="temperature">
+                        Temperature
+                        <span class="range-value" id="temp-display">{{ temperature }}</span>
+                        <span class="label-description">(Controls creativity)</span>
+                    </label>
+                    <input 
+                        type="range" 
+                        id="temperature" 
+                        name="temperature" 
+                        value="{{ temperature }}"
+                        min="0.1"
+                        max="2.0"
+                        step="0.1"
+                        oninput="document.getElementById('temp-display').textContent = this.value"
+                    >
+                    <div class="slider-labels">
+                        <span>More Predictable (0.1)</span>
+                        <span>More Creative (2.0)</span>
+                    </div>
+                    
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>Temperature Guide:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+                            <li><strong>0.1-0.5:</strong> Predictable, coherent text (safe choice)</li>
+                            <li><strong>0.6-1.0:</strong> Balanced creativity and coherence (recommended)</li>
+                            <li><strong>1.1-2.0:</strong> Very creative but may be less coherent</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" class="generate-btn">
+                    ✨ Generate Magical Text ✨
+                </button>
+            </div>
+        </form>
+
+        <!-- ============================================
+             RESULTS SECTION
+             ============================================ -->
+        {% if generated %}
+        <div class="results-section">
+            <h2>📜 Generated Text</h2>
+            <div class="generated-text">
+                {{ generated }}
+            </div>
+        </div>
+        {% else %}
+        <div class="results-section">
+            <div class="empty-state">
+                <div style="font-size: 3em; margin-bottom: 10px;">🪄</div>
+                <div>Your generated text will appear here...</div>
+                <div style="margin-top: 10px; color: #666;">
+                    Enter a prompt and click "Generate Magical Text" to begin!
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ============================================
+             INFORMATION SECTION
+             ============================================ -->
+        <div class="info-box" style="margin-top: 30px;">
+            <strong>💡 Tips for Better Results:</strong>
+            <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+                <li>Start with character names: "Harry Potter", "Hermione", "Dumbledore"</li>
+                <li>Use location names: "Hogwarts", "Diagon Alley", "The Forbidden Forest"</li>
+                <li>Try action phrases: "The wizard cast", "Harry discovered", "They entered"</li>
+                <li>Adjust temperature based on desired creativity level</li>
+                <li>Generate 30-80 words for best results</li>
+            </ul>
+        </div>
+
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <div class="footer">
+            <p><strong>Assignment A2: Language Model</strong></p>
+            <p>AT82.05 Artificial Intelligence: Natural Language Understanding</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">
+                Built with PyTorch LSTM • Flask Web Framework • Educational Purpose Only
+            </p>
+        </div>
+    </div>
+</body>
+</html>
